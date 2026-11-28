@@ -8,8 +8,8 @@ from pathlib import Path
 
 from custom_scripts.postgres.common import get_connection
 
-WARMUP_RUNS = 2
-MEASURED_RUNS = 10
+WARMUP_RUNS = 1
+MEASURED_RUNS = 3
 RANDOM_SEED = 42
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -30,7 +30,6 @@ def execute_query(cursor, query):
     plan_data = result[0]
     planning_ms = plan_data.get("Planning Time")
     execution_ms = plan_data.get("Execution Time")
-    root_plan = plan_data.get("Plan", {})
 
     return {
         "planning_ms": planning_ms,
@@ -40,8 +39,6 @@ def execute_query(cursor, query):
             if planning_ms is not None and execution_ms is not None
             else None
         ),
-        "actual_rows": root_plan.get("Actual Rows"),
-        "actual_loops": root_plan.get("Actual Loops"),
         "plan": plan_data,
     }
 
@@ -102,8 +99,6 @@ def run_benchmark(jobs, output_dir, prefix):
                             "planning_ms": measurements["planning_ms"],
                             "execution_ms": measurements["execution_ms"],
                             "server_total_ms": measurements["server_total_ms"],
-                            "actual_rows": measurements["actual_rows"],
-                            "actual_loops": measurements["actual_loops"],
                             "error": "",
                         })
                         plan_record["plan"] = measurements["plan"]
@@ -130,8 +125,6 @@ def run_benchmark(jobs, output_dir, prefix):
         "planning_ms",
         "execution_ms",
         "server_total_ms",
-        "actual_rows",
-        "actual_loops",
         "error",
     ]
 

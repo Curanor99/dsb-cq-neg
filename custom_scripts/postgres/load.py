@@ -13,13 +13,14 @@ tables = [
 ]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 SCRIPTS_FOLDER = PROJECT_ROOT / "scripts"
 DATA_FOLDER = PROJECT_ROOT / "data"
 
 
 def check_table_files_exist():
     for table in tables:
-        path = Path(f"data/{table}.dat")
+        path = (DATA_FOLDER / f"{table}.dat")
         if not path.is_file() or path.stat().st_size == 0:
             raise RuntimeError(f"Missing or empty data file: {path}")
 
@@ -48,6 +49,12 @@ def create_tables(connection):
     connection.commit()
 
 
+def create_index(connection):
+    with connection.cursor() as cursor:
+        cursor.execute((SCRIPTS_FOLDER / "dsb_index_pg.sql").read_text(encoding="utf-8"))
+    connection.commit()
+
+
 def main():
     check_table_files_exist()
 
@@ -55,6 +62,7 @@ def main():
     check_schema_empty(connection)
 
     create_tables(connection)
+    create_index(connection)
 
 
 if __name__ == '__main__':
