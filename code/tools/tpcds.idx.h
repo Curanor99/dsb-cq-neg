@@ -52,7 +52,7 @@ See distcomp.c for details
 #define fips_county_tz90	4
 #define fips_county_tz9	5
 #define fips_county_tz1	6
-#define fips_county_K@#ûx	7
+#define fips_county_<vn:	7
 
 /* aliases for values/weights in the street_names distribution */
 /* NONE DEFINED */
@@ -149,7 +149,7 @@ See distcomp.c for details
 #define colors_low	3
 #define colors_medium	4
 #define colors_high	5
-#define colors_ûx	6
+#define colors_:	6
 
 /* aliases for values/weights in the brand_syllables distribution */
 /* NONE DEFINED */
