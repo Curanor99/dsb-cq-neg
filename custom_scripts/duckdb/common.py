@@ -13,7 +13,7 @@ def ensure_duckdb_version():
         )
 
 
-def get_connection(create_database = False):
+def get_connection(create_database = False, timeout = None):
     ensure_duckdb_version()
 
     if not create_database and not DATABASE_FILE.exists():
@@ -22,4 +22,27 @@ def get_connection(create_database = False):
             "Run scripts/py/duckdb/init_database.py first."
         )
 
-    return duckdb.connect(str(DATABASE_FILE))
+    connection = duckdb.connect(str(DATABASE_FILE))
+
+    connection.execute("SET memory_limit = '16GB'")
+    connection.execute("SET threads = 4")
+    connection.execute("SET preserve_insertion_order = false")
+    connection.execute("SET max_temp_directory_size = '100GB'")
+
+    if timeout is not None:
+        connection.execute(f"SET max_execution_time = {timeout}")
+
+    connection.execute("SET enable_profiling = 'no_output'")
+
+    connection.execute("""
+        SET tracked_metrics = [
+            'query.*',
+            'parser.*',
+            'planner.*',
+            'optimizer.total_time',
+            'physical_planner.*',
+            'operator.*'
+        ]
+    """)
+
+    return connection

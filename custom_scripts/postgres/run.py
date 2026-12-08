@@ -12,6 +12,8 @@ WARMUP_RUNS = 1
 MEASURED_RUNS = 3
 RANDOM_SEED = 42
 
+TIMEOUT = 1200000
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 WORKLOAD_DIR = PROJECT_ROOT / "workload"
 OUTPUT_DIR = PROJECT_ROOT / "results" / "postgres"
@@ -53,7 +55,7 @@ def run_benchmark(jobs, output_dir, prefix):
     random.seed(RANDOM_SEED)
     print(f"Loaded {len(jobs)} queries.")
     run_records = []
-    connection = get_connection(autocommit=True)
+    connection = get_connection(autocommit=True, timeout=TIMEOUT)
 
     try:
         print("Connection established successfully.")
