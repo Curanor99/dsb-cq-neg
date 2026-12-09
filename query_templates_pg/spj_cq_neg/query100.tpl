@@ -67,7 +67,7 @@ WHERE
           AND ws2.ws_bill_customer_sk = s1.ss_customer_sk
     )
 
-    -- 3. Exclude customers who purchased either item in another store transaction
+    -- 3. Exclude customers who purchased the first item in another store transaction
     --    during the selected period.
     AND NOT EXISTS (
         SELECT 1
@@ -75,8 +75,20 @@ WHERE
         JOIN date_dim d3
           ON ss3.ss_sold_date_sk = d3.d_date_sk
         WHERE ss3.ss_customer_sk = s1.ss_customer_sk
-          AND (ss3.ss_item_sk = item1.i_item_sk
-               OR ss3.ss_item_sk = item2.i_item_sk)
+          AND ss3.ss_item_sk = item1.i_item_sk
           AND ss3.ss_ticket_number <> s1.ss_ticket_number
           AND d3.d_year BETWEEN [YEAR] AND [YEAR] + 1
+    )
+
+    -- 4. Exclude customers who purchased the second item in another store transaction
+    --    during the selected period.
+    AND NOT EXISTS (
+        SELECT 1
+        FROM store_sales ss4
+        JOIN date_dim d4
+          ON ss4.ss_sold_date_sk = d4.d_date_sk
+        WHERE ss4.ss_customer_sk = s1.ss_customer_sk
+          AND ss4.ss_item_sk = item2.i_item_sk
+          AND ss4.ss_ticket_number <> s1.ss_ticket_number
+          AND d4.d_year BETWEEN [YEAR] AND [YEAR] + 1
     );

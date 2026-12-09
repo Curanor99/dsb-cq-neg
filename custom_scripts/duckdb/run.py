@@ -25,15 +25,16 @@ def execute_query(connection, query):
     connection.execute(query).fetchall()
     profile = json.loads(connection.get_profiling_information())
 
-    parser_ms = profile.get("parser", {}).get("total_time", 0) * 1000
+    planner_binding_ms = profile.get("planner", {}).get("binding_time", 0) * 1000
     planner_ms = profile.get("planner", {}).get("total_time", 0) * 1000
     optimizer_ms = profile.get("optimizer", {}).get("total_time", 0) * 1000
     physical_planner_ms = (
             profile.get("physical_planner", {}).get("total_time", 0) * 1000
     )
 
+    # approximation according to documentation. cannot be sure if they are really equivalent to PostgreSQL
     planning_ms = (
-            parser_ms
+            planner_binding_ms
             + planner_ms
             + optimizer_ms
             + physical_planner_ms
@@ -78,9 +79,9 @@ def run_benchmark(jobs, output_dir, prefix):
                 try:
                     execute_query(connection, job["query"])
                 except duckdb.InterruptException as error:
-                    print(f"Query timed out: {job["query_id"]}: {error}")
+                    print(f"Query timed out: {job['query_id']}: {error}")
                 except Exception as error:
-                    print(f"Warm-up failed: {job["query_id"]}: {error}")
+                    print(f"Warm-up failed: {job['query_id']}: {error}")
 
         print("\nStarting measured executions...")
         for measured_run in range(1, MEASURED_RUNS + 1):
@@ -122,10 +123,10 @@ def run_benchmark(jobs, output_dir, prefix):
 
                 except duckdb.InterruptException as error:
                     record["error"] = "Query timeout"
-                    print(f"Query timed out: {job["query_id"]}: {error}")
+                    print(f"Query timed out: {job['query_id']}: {error}")
                 except Exception as error:
                     record["error"] = str(error).replace("\n", "")
-                    print(f"Query failed: {job["query_id"]}: {error}")
+                    print(f"Query failed: {job['query_id']}: {error}")
 
                 run_records.append(record)
 
@@ -167,10 +168,7 @@ def run_benchmark(jobs, output_dir, prefix):
             "successful_runs": len(records),
         }
 
-        for metric in (
-                "execution_ms",
-                "cpu_time_ms",
-        ):
+        for metric in ("planning_ms", "execution_ms", "server_total_ms"):
             values = [
                 record[metric]
                 for record in records
