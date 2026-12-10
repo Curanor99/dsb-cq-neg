@@ -32,15 +32,15 @@
 --
 -- Contributors:
 --
- define YEAR = random(1998, 2002, uniform);
- define RETURNED_DATE_ONE=date([YEAR]+"-01-01",[YEAR]+"-03-24",sales);
- define RETURNED_DATE_TWO=date([YEAR]+"-04-01",[YEAR]+"-06-24",sales);
- define RETURNED_DATE_THREE=date([YEAR]+"-07-01",[YEAR]+"-9-24",sales);
- define RETURNED_DATE_FOUR=date([YEAR]+"-10-01",[YEAR]+"-11-24",sales);
- define CATEGORY = sulist(dist(categories,1,1), 2);
- define PRICE = range(random(1, 300, uniform), 10);
- define REASON = sulist(random(1, 75, uniform), 5);
- define MANAGER=range(random(1, 100,uniform), 10);
+define YEAR = random(1998, 2002, uniform);
+define RETURNED_DATE_ONE=date([YEAR]+"-01-01",[YEAR]+"-03-24",sales);
+define RETURNED_DATE_TWO=date([YEAR]+"-04-01",[YEAR]+"-06-24",sales);
+define RETURNED_DATE_THREE=date([YEAR]+"-07-01",[YEAR]+"-9-24",sales);
+define RETURNED_DATE_FOUR=date([YEAR]+"-10-01",[YEAR]+"-11-24",sales);
+define CATEGORY = sulist(dist(categories,1,1), 2);
+define PRICE = range(random(1, 300, uniform), 10);
+define REASON = sulist(random(1, 75, uniform), 5);
+define MANAGER=range(random(1, 100,uniform), 10);
 
  define _LIMIT=100;
 
