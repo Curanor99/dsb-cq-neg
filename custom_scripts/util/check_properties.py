@@ -175,6 +175,17 @@ def build_variable_mapping(scopes, schema):
             if isinstance(l, exp.Column) and isinstance(r, exp.Column):
                 union(column_keys[id(l)], column_keys[id(r)])
 
+        for node in select.find_all(exp.In):
+            if enclosing_select(node) is not select or not node.args.get("query"):
+                continue
+            if isinstance(node.parent, exp.Not):
+                raise ValueError("NOT IN is not supported, use NOT EXISTS")
+            projections = node.args["query"].selects
+            l = node.this
+            r = projections[0].unalias() if len(projections) == 1 else None
+            if isinstance(l, exp.Column) and isinstance(r, exp.Column):
+                union(column_keys[id(l)], column_keys[id(r)])
+
     variables = {}
     mapping = {}
     for key in parent:
@@ -257,7 +268,7 @@ def analyze_unit(root, schema):
     atoms = extract_hypergraph(root, schema)
     pos = atoms_to_hypergraph([a for a in atoms if not a["negated"]])
     neg = atoms_to_hypergraph([a for a in atoms if a["negated"]])
-    width, _ = nest_set_elimination_ordering(atoms_to_hypergraph(atoms))
+    width = nest_set_elimination_ordering(atoms_to_hypergraph(atoms))
     return {"width": width, "beta": width <= 1,
             "signed": is_signed_acyclic(pos, neg)}
 
@@ -304,7 +315,7 @@ def nest_set_elimination_ordering(edges):
     )
 
     if not edges:
-        return 0, []
+        return 0
 
     vertices = set().union(*edges)
 
@@ -365,14 +376,14 @@ def nest_set_elimination_ordering(edges):
         ordering = search(edges)
 
         if ordering is not None:
-            return max(len(nest_set) for nest_set in ordering), list(ordering)
+            return max(len(nest_set) for nest_set in ordering)
 
     return None
 
 
 ### Signed-acyclicity
 
-def vertex_appearances_in_edges(edges):
+def get_vertex_with_one_appearence_or_nothing(edges):
     vertex_appearances = {}
 
     for edge in edges:
@@ -406,7 +417,7 @@ def is_alpha_acyclic(edges):
     current_edges = set(edges)
 
     while current_edges:
-        vertex = vertex_appearances_in_edges(current_edges)
+        vertex = get_vertex_with_one_appearence_or_nothing(current_edges)
 
         if vertex is not None:
             current_edges = {
@@ -445,8 +456,8 @@ def main():
     queries = read_queries()
     totals = defaultdict(int)
 
-    with open(OUTPUT_FILE, "w") as out:
-        out.write("query_id,unit,kind,nest-set width,beta-acyclic,signed-acyclic\n")
+    with open(OUTPUT_FILE, "w") as output_file:
+        output_file.write("query_id,unit,kind,nest-set width,beta-acyclic,signed-acyclic\n")
         for query_id, sql in queries.items():
             results = []
             try:
@@ -458,18 +469,18 @@ def main():
                         res = analyze_unit(root, schema)
                         res["kind"] = unit_label(root)
                         results.append(res)
-                        out.write(f"{query_id},{len(results)},{res['kind']},"
+                        output_file.write(f"{query_id},{len(results)},{res['kind']},"
                                   f"{res['width']},{res['beta']},{res['signed']}\n")
             except ValueError as e:
                 print(f"{query_id}: FAILED: {e}")
-                out.write(f"{query_id},ALL,error,,,\n")
+                output_file.write(f"{query_id},ALL,error,,,\n")
                 totals["failed"] += 1
                 continue
 
             width = max(r["width"] for r in results)
             beta = all(r["beta"] for r in results)
             signed = all(r["signed"] for r in results)
-            out.write(f"{query_id},ALL,summary,{width},{beta},{signed}\n")
+            output_file.write(f"{query_id},ALL,summary,{width},{beta},{signed}\n")
 
             totals["queries"] += 1
             totals["units"] += len(results)
