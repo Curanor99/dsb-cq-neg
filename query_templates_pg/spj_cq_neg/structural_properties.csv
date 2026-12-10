@@ -1,0 +1,21 @@
+query_id,unit,kind,nest-set width,beta-acyclic,signed-acyclic
+018_0,1,main,1,True,True
+018_0,ALL,summary,1,True,True
+025_0,1,main,2,False,False
+025_0,ALL,summary,2,False,False
+027_0,1,main,1,True,True
+027_0,ALL,summary,1,True,True
+050_0,1,main,4,False,False
+050_0,ALL,summary,4,False,False
+072_0,1,main,4,False,False
+072_0,ALL,summary,4,False,False
+084_0,1,main,1,True,True
+084_0,ALL,summary,1,True,True
+099_0,1,main,1,True,True
+099_0,ALL,summary,1,True,True
+100_0,1,main,2,False,False
+100_0,ALL,summary,2,False,False
+101_0,1,main,1,True,True
+101_0,ALL,summary,1,True,True
+102_0,1,main,2,False,False
+102_0,ALL,summary,2,False,False

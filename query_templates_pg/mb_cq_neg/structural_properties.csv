@@ -1,0 +1,20 @@
+query_id,unit,kind,nest-set width,beta-acyclic,signed-acyclic
+001_0,1,main,1,True,True
+001_0,2,cte:customer_total_return,1,True,True
+001_0,ALL,summary,1,True,True
+065_0,1,main,1,True,True
+065_0,2,derived:sb,1,True,True
+065_0,3,derived:sc,1,True,True
+065_0,4,derived:sb > derived:sa,1,True,True
+065_0,ALL,summary,1,True,True
+069_0,1,main,1,True,True
+069_0,ALL,summary,1,True,True
+083_0,1,main,1,True,True
+083_0,2,cte:sr_items,1,True,True
+083_0,3,cte:cr_items,1,True,True
+083_0,ALL,summary,1,True,True
+087_0,1,main,1,True,True
+087_0,2,derived:cool_cust,3,False,False
+087_0,ALL,summary,3,False,False
+094_0,1,main,1,True,True
+094_0,ALL,summary,1,True,True

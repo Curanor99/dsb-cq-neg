@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 SCHEMA_FILE = PROJECT_ROOT / "code" / "tools" / "tpcds.sql"
 QUERY_DIR_PATH = PROJECT_ROOT / "workload" / "1" / "mb_cq_neg"
-OUTPUT_FILE = PROJECT_ROOT / "workload" / "1" / "mb_cq_neg" / "structural_properties.csv"
+OUTPUT_FILE = PROJECT_ROOT / "query_templates_pg" / "mb_cq_neg" / "structural_properties.csv"
 
 
 ### Schema Loading
