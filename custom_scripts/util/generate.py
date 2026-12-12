@@ -18,11 +18,6 @@ def run(command):
 
 
 def main():
-    for template in TEMPLATES_DIR.rglob("query*.tpl"):
-        text = template.read_text(encoding="utf-8")
-        if text.startswith("```sql\n") and text.rstrip().endswith("```"):
-            template.write_text(text[len("```sql\n"):].rstrip()[:-3] + "\n", encoding="utf-8")
-
     for distribution in config["workload"]:
         command = [
             str((TOOLS_DIR / "distcomp")), "-i", "tpcds.dst", "-o", "tpcds.idx",
