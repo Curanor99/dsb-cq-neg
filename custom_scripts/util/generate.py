@@ -6,7 +6,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 TOOLS_DIR = PROJECT_ROOT / "code" / "tools"
-TEMPLATES_DIR = PROJECT_ROOT / "query_templates_pg"
+TEMPLATES_DIR = PROJECT_ROOT / "query_templates_neg"
 WORKLOAD_DIR = PROJECT_ROOT / "workload"
 
 config = json.loads((PROJECT_ROOT / "custom_scripts" / "util" / "workload_config.json").read_text())

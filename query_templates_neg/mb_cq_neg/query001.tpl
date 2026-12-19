@@ -1,6 +1,6 @@
--- Identifies customers whose average store return amount exceeds the store-specific average by more than 20%, 
--- filtering by return reason, store location, and customer demographic attributes. Considers returns from a 
--- randomly selected year and price range, excluding returns for items subsequently purchased online by the 
+-- Identifies customers whose average store return amount exceeds the store-specific average by more than 20%,
+-- filtering by return reason, store location, and customer demographic attributes. Considers returns from a
+-- randomly selected year and price range, excluding returns for items subsequently purchased online by the
 -- same customer. Returns the matching customer IDs, ordered by customer ID.
 
 define STATE=sulist(dist(fips_county,3,1), 3);

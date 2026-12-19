@@ -18,7 +18,7 @@ TIMEOUT = 1200000
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 WORKLOAD_DIR = PROJECT_ROOT / "workload"
-OUTPUT_DIR = PROJECT_ROOT / "results" / "duckdb"
+OUTPUT_DIR = PROJECT_ROOT / "results_old" / "duckdb"
 
 
 def execute_query(connection, query):

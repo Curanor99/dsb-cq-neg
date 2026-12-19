@@ -49,12 +49,6 @@ def create_tables(connection):
     connection.commit()
 
 
-def create_index(connection):
-    with connection.cursor() as cursor:
-        cursor.execute((SCRIPTS_FOLDER / "dsb_index_pg.sql").read_text(encoding="utf-8"))
-    connection.commit()
-
-
 def main():
     check_table_files_exist()
 
@@ -62,7 +56,6 @@ def main():
     check_schema_empty(connection)
 
     create_tables(connection)
-    create_index(connection)
 
 
 if __name__ == '__main__':
