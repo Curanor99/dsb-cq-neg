@@ -40,7 +40,7 @@ with open(OLD_MEASUREMENTS_FOR_RUNS_POSTGRES, "r") as old_measurements_file:
     reader = csv.DictReader(old_measurements_file)
 
     for row in reader:
-        query_id = row["query_id"].strip("0").strip("_")
+        query_id = str(int(row["query_id"].split("_")[0]))
         planning = float(row["planning_ms"])
         execution = float(row["execution_ms"])
         total = float(row["server_total_ms"])
@@ -64,7 +64,7 @@ with open(NEW_MEASUREMENTS_FOR_RUNS_POSTGRES, "r") as new_measurements_file:
     reader = csv.DictReader(new_measurements_file)
 
     for row in reader:
-        query_id = row["query_id"].strip("0").strip("_")
+        query_id = str(int(row["query_id"].split("_")[0]))
         planning = float(row["planning_ms"])
         execution = float(row["execution_ms"])
         total = float(row["server_total_ms"])
